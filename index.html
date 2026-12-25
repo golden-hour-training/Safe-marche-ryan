@@ -1121,7 +1121,7 @@ const normCode=c=>(c||"").toUpperCase().replace(/[^A-Z0-9-]/g,"");
 const ACC=()=>ldj("march_access",null);
 function role(){if(ENFORCE){const a=ACC();return a?a.role:null}return ldj("march_prof_ok",0)?"teacher":"student"}
 async function redeem(raw){
- const code=normCode(raw);if(code.length<6)return{err:"Code inconnu."};
+ const code=normCode(raw);if(code.length<4)return{err:"Code inconnu."};
  let a;try{a=await fbAuth()}catch(e){return{err:netMsg()}}
  const g=await fs("GET",`codes/${code}`);if(!g.ok)return{err:g.status===404||g.status===403?"Code inconnu.":netMsg()};
  const f=g.j.fields||{},r=gv(f,"role"),act=gv(f,"active"),used=gv(f,"usedBy"),label=gv(f,"label")||"";
